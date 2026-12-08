@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Put your class material in, learn it properly, and get a specific list of work every night.">
+<meta name="color-scheme" content="light dark">
+<meta name="study-desk-version" content="16">
+<title>Study Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="mammoth.browser.min.js"></script>
+<script src="pdf.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="side" aria-label="Main">
+    <div class="bar bar1">
+      <span class="brand"><span><span class="sq" aria-hidden="true"></span> Study Desk</span><button class="railbtn" id="railBtn" type="button" title="Hide the menu">Hide</button></span><span id="sideDate"></span>
+      <ul class="snav">
+        <li><button class="sitem" data-go="dashboard">Tonight<span class="cnt" id="tonightCount"></span></button></li>
+        <li><button class="sitem" data-go="week">Schedule</button></li>
+        <li><button class="sitem" data-go="scan">Scan today's work</button></li>
+        <li><button class="sitem" data-go="assignments">Assignments<span class="cnt" id="assignCount"></span></button></li>
+        <li><button class="sitem" data-go="grades">Grades</button></li>
+        <li><button class="sitem" data-go="upload">Upload</button></li>
+      </ul>
+      <span class="spacer"></span>
+      <div class="acct">
+        <span id="streak"></span>
+        <span class="who" id="whoami"></span>
+        <span class="small muted" id="syncState"></span>
+        <button class="addc" data-go="settings" type="button">Settings</button>
+        <button class="addc" id="authBtn" type="button">Sign in</button>
+      </div>
+    </div>
+    <div class="bar bar2">
+      <ul class="snav classtabs" id="classNav"></ul>
+      <button class="addc" id="addClass" type="button">+ Add a class</button>
+    </div>
+    <div class="bar3-wrap" id="classSection">
+      <div class="bar bar3">
+        <span class="sgroup" id="classSectionName">Class</span>
+        <ul class="snav">
+          <li class="ssub">Learn it</li>
+          <li><button class="sitem sub" data-go="concepts">Concept map</button></li>
+          <li><button class="sitem sub" data-go="teach">Teach me</button></li>
+          <li><button class="sitem sub" data-go="worksheet">Worksheet</button></li>
+          <li><button class="sitem sub" data-go="packet">Tonight's packet</button></li>
+          <li><button class="sitem sub" data-go="learn">Learn pairs</button></li>
+          <li><button class="sitem sub" data-go="flash">Flashcards</button></li>
+          <li class="ssub">Prove it</li>
+          <li><button class="sitem sub" data-go="recall">Hard questions</button></li>
+          <li><button class="sitem sub" data-go="quiz">Quiz me</button></li>
+          <li><button class="sitem sub" data-go="match">Matching</button></li>
+          <li><button class="sitem sub" data-go="test">Practice test</button></li>
+          <li><button class="sitem sub" data-go="mistakes">Mistakes<span class="pct" id="mistakeCount"></span></button></li>
+          <li class="ssub">Before a test</li>
+          <li><button class="sitem sub" data-go="review">History and review</button></li>
+          <li><button class="sitem sub" data-go="cram">Test is tomorrow</button></li>
+          <li><button class="sitem sub" data-go="guide">Study guide</button></li>
+          <li class="ssub">Help and files</li>
+          <li><button class="sitem sub" data-go="ask">Ask and homework help</button></li>
+          <li><button class="sitem sub" data-go="log">Class notes</button></li>
+          <li><button class="sitem sub" data-go="material">Material</button></li>
+          <li><button class="sitem sub" data-go="sets">Sets</button></li>
+          <li><button class="sitem sub" data-go="progress">Progress and memory</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="main"></main>
+
+  <aside class="drawer" id="drawer" aria-label="Source">
+    <div class="drawerhead">
+      <div>
+        <div class="drawertitle" id="drawerTitle">Source</div>
+        <div class="small muted" id="drawerMeta"></div>
+      </div>
+      <button class="btn sm quiet" id="drawerClose" type="button">Close</button>
+    </div>
+    <div class="drawerbody" id="drawerBody"></div>
+  </aside>
+</div>
+<div id="modalRoot"></div>
+<div id="printRoot"></div>
+<button class="focus" id="focus" type="button"></button>
+<button class="railopen" id="railOpen" type="button">Menu</button>
+<div class="deepbar" id="deepBar"><button type="button" id="deepExit">Leave focus</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/plans.js"></script>
+<script src="js/ingest.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/mathx.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/concepts.js"></script>
+<script src="js/socratic.js"></script>
+<script src="js/worksheet.js"></script>
+<script src="js/views-home.js"></script>
+<script src="js/views-class.js"></script>
+<script src="js/views-study.js"></script>
+<script src="js/views-plan.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
